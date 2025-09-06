@@ -58,6 +58,10 @@ class Settings(BaseSettings):
         default="",
         description="深度翻譯 Prompt"
     )
+    prompts_sentence_analysis_optimization: str = Field(
+        default="",
+        description="句子分析優化 Prompt"
+    )
     
     class Config:
         env_file = ".env"
@@ -137,6 +141,7 @@ class Settings(BaseSettings):
                 'deep_learning': self.prompts_deep_learning,
                 'quick_translation': self.prompts_quick_translation,
                 'deep_translation': self.prompts_deep_translation,
+                'sentence_analysis_optimization': self.prompts_sentence_analysis_optimization,
             }
         }
 
@@ -268,7 +273,9 @@ def load_config() -> dict:
                     if settings.prompts_quick_translation:
                         config['prompts']['quick_translation'] = settings.prompts_quick_translation
                     if settings.prompts_deep_translation:
-                        config['prompts']['deep_translation'] = settings.prompts_deep_translation  
+                        config['prompts']['deep_translation'] = settings.prompts_deep_translation
+                    if settings.prompts_sentence_analysis_optimization:
+                        config['prompts']['sentence_analysis_optimization'] = settings.prompts_sentence_analysis_optimization  
                     break  # 找到配置文件就停止搜尋
         except FileNotFoundError:
             continue  # 嘗試下一個路徑
