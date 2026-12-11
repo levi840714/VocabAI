@@ -4,7 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Layout from '@/components/layout/Layout';
 
 // 頁面組件
-import HomePage from '@/pages/HomePage';
+import HomePage from '@/pages/HomePageV2';
 import VocabularyPage from '@/pages/VocabularyPage';
 import AddWordPage from '@/pages/AddWordPage';
 import StudyPage from '@/pages/StudyPage';
